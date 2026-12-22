@@ -1,0 +1,9 @@
+# An original example progression in three.
+title: Paper Boats
+bpm: 108
+time: 3/4
+strum: D-DUDU
+
+| Am | Am | Dm | Dm |
+| G  | G  | C  | C E |
+| Am | Dm | E  | Am |

@@ -1,0 +1,11 @@
+# An original example in a key the robot cannot play as written.
+# Run: ghostfret check songs/needs_transpose.txt
+title: Tin Roof
+bpm: 84
+time: 4/4
+strum: D-D-DUDU
+
+| B | F# | G#m | E |
+| B | F# | E   | E F# |
+| G#m | E | B  | F# |
+| B |

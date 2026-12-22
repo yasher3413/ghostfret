@@ -1,0 +1,11 @@
+# An original example progression.
+title: Porch Light
+bpm: 92
+time: 4/4
+strum: D-DU-UDU
+
+| G | D | Em | C |
+| G | D | C  | C D |
+| Am | Em | C | G |
+| Am | Em | D | D |
+| G | D | Em | C D | G |
