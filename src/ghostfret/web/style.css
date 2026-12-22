@@ -1,0 +1,88 @@
+/* The page is a workbench: a green cutting mat with the guitar lying on it. */
+:root {
+  --mat: #1d4a42;
+  --mat-deep: #143731;
+  --mat-line: #2b5e54;
+  --print: #e9f1e4;
+  --print-soft: #b3cbbd;
+  --signal: #ffd43b;
+  --fault: #ffb199;
+  --board: #3b2620;
+  --spruce: #e5c48a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--print);
+  font: 1rem/1.45 "Gill Sans Nova", "Gill Sans", "Gill Sans MT", Candara, "Trebuchet MS", sans-serif;
+  background-color: var(--mat);
+  background-image:
+    linear-gradient(var(--mat-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--mat-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+main { max-width: 1240px; margin: 0 auto; padding: 28px 24px 48px; }
+
+header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 48px; }
+h1 { margin: 0; font-size: 1.25rem; font-weight: 600; }
+.now { margin: 0; min-height: 5.2rem; }
+#chord { font-size: 4.5rem; line-height: 1.1; font-weight: 700; }
+#next { margin-left: 0.6rem; font-size: 1.5rem; color: var(--print-soft); }
+
+.tempo { display: grid; grid-template-columns: auto 190px 5.2rem auto; gap: 4px 10px; align-content: start; align-items: center; }
+.tempo p { grid-column: 2 / -1; margin: 0; color: var(--print-soft); }
+
+input[type="range"] { width: 100%; height: 28px; accent-color: var(--signal); }
+input[type="number"] {
+  width: 100%; padding: 4px 6px; font: inherit; font-variant-numeric: tabular-nums;
+  appearance: textfield; color: var(--print); background: var(--mat-deep); border: 1px solid var(--print-soft); border-radius: 3px;
+}
+
+button { font: inherit; cursor: pointer; }
+button:disabled { cursor: default; opacity: 0.45; }
+:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+
+#play, #problem-fix {
+  min-width: 6rem; padding: 9px 20px; font-weight: 700;
+  color: #1c1a10; background: var(--signal); border: 0; border-radius: 3px;
+}
+
+#problem { margin: 0 0 20px; padding: 14px 18px; background: var(--mat-deep); border-left: 5px solid var(--fault); }
+#problem p { margin: 0; font-weight: 600; }
+#problem ul { max-height: 9rem; margin: 8px 0 12px; padding-left: 1.2rem; overflow: auto; }
+
+#guitar { display: block; width: 100%; height: auto; }
+
+.transport { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px; margin: 18px 0; }
+#clock { font-variant-numeric: tabular-nums; }
+
+#strip { display: block; width: 100%; height: 236px; background: var(--mat-deep); border-radius: 3px; }
+
+.key { display: flex; flex-wrap: wrap; gap: 4px 26px; margin: 8px 0 26px; padding: 0; list-style: none; color: var(--print-soft); }
+.key i { display: inline-block; width: 22px; height: 11px; margin-right: 8px; }
+.key .down { background: var(--signal); }
+.key .moving { background: linear-gradient(to top right, var(--signal) 50%, transparent 51%); }
+.key .pick { height: 3px; vertical-align: middle; background: var(--print); }
+
+#bars { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 4px; }
+#bars button {
+  display: flex; gap: 8px; align-items: baseline; padding: 6px 8px; text-align: left; font-weight: 600;
+  color: var(--print); background: var(--mat-deep); border: 0; border-radius: 3px;
+}
+#bars button span { font-size: 0.8rem; font-weight: 400; color: var(--print-soft); }
+#bars button:hover { background: #0f2c27; }
+#bars button[aria-current="true"] { color: #1c1a10; background: var(--signal); }
+#bars button[aria-current="true"] span { color: #1c1a10; }
+
+[hidden] { display: none !important; }
+
+@media (max-width: 640px) {
+  main { padding: 18px 12px 32px; }
+  .now { min-height: 4rem; }
+  #chord { font-size: 3.2rem; }
+  .tempo { width: 100%; grid-template-columns: auto 1fr 5.2rem auto; }
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ghostfret simulator</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1 id="title">Loading song</h1>
+      <p class="now"><span id="chord"></span> <span id="next"></span></p>
+    </div>
+    <div class="tempo">
+      <label for="tempo">Tempo</label>
+      <input id="tempo" type="range" min="30" max="240" step="1">
+      <input id="bpm" type="number" min="1" step="any" aria-label="Tempo in bpm">
+      <span>bpm</span>
+      <p id="fastest"></p>
+    </div>
+  </header>
+
+  <section id="problem" role="alert" hidden>
+    <p id="problem-text"></p>
+    <ul id="problem-list"></ul>
+    <button id="problem-fix" type="button"></button>
+  </section>
+
+  <svg id="guitar" viewBox="0 0 1200 336" role="img"
+    aria-label="Fretboard on the left, pickers over the sound hole on the right"></svg>
+
+  <div class="transport">
+    <button id="play" type="button" disabled>Play</button>
+    <input id="seek" type="range" min="0" value="0" step="1" aria-label="Position in the song" disabled>
+    <output id="clock"></output>
+  </div>
+
+  <canvas id="strip" role="img" aria-label="Upcoming finger and picker commands for each string"></canvas>
+  <ul class="key">
+    <li><i class="down"></i>Finger down (fret number)</li>
+    <li><i class="moving"></i>Finger moving</li>
+    <li><i class="pick"></i>Picker moving, dot when the string sounds</li>
+  </ul>
+
+  <nav id="bars" aria-label="Jump to a bar"></nav>
+</main>
+</body>
+</html>
