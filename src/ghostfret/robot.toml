@@ -1,0 +1,38 @@
+# Every number that describes the robot lives here.
+# ALL VALUES ARE GUESSES until they are measured on real hardware.
+# To try other values, edit this file or pass a file with only the changed
+# settings: ghostfret check song.txt --config my_robot.toml
+
+[timing]
+# Command sent until the finger holds the string down.
+press_ms = 80
+# Command sent until the finger is clear of the string.
+lift_ms = 60
+# Quiet time between a finger finishing its move and that string's picker starting.
+settle_ms = 20
+# Command sent until the pick releases the string and it sounds.
+pick_ms = 40
+# After the string sounds, how long before that picker can take a new command.
+pick_recovery_ms = 40
+# Time for a strum to cross all six strings. A chord with fewer strings takes less.
+strum_spread_ms = 50
+# Silence before the first beat. Extended if the first chord needs longer.
+lead_in_ms = 500
+# How long the last strum rings before every finger lifts.
+ring_out_ms = 2000
+
+[safety]
+# Longest time a finger may stay pressed. The scheduler inserts a rest before
+# this limit, and the firmware releases everything if it is ever exceeded.
+max_hold_ms = 30000
+
+[serial]
+baud = 115200
+# How far ahead of the ESP32 clock the host keeps its event queue filled.
+queue_ahead_ms = 2000
+# The ESP32 releases everything if it hears nothing for this long while playing.
+heartbeat_timeout_ms = 1000
+
+[chords]
+# F (133211) needs two more servos: low E fret 1 and D fret 3.
+enable_f = false
